@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller Gómez | Alta Ingeniería Automotriz & Diagnóstico OEM</title>
+    <meta name="description" content="Servicio técnico automotriz premium. Diagnóstico computarizado avanzado, reprogramación electrónica, dinámica de chasis y mecánica de competición.">
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='120' fill='%2308080c'/><circle cx='256' cy='256' r='150' fill='none' stroke='%23ff3b30' stroke-width='14' stroke-dasharray='30 15' opacity='0.85'/><path d='M256,60 L256,110 M256,402 L256,452 M60,256 L110,256 M402,256 L452,256 M118,118 L153,153 M359,359 L394,394 M118,359 L153,324 M359,118 L394,153' stroke='%23ff3b30' stroke-width='24' stroke-linecap='round'/><path d='M210,330 L310,210 M315,175 C335,175 345,195 330,215 L320,225 L295,200 Z' stroke='%23ffffff' stroke-width='18' fill='none' stroke-linejoin='round'/><text x='250' y='295' font-family='Orbitron, sans-serif' font-size='130' font-weight='900' fill='%23ffffff' text-anchor='middle'>TG</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#050508',
+                        graphite: '#0e0f14',
+                        autoRed: '#ff3b30',
+                        neonGreen: '#34c759',
+                        panelGray: '#161722'
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* SCROLLBAR PERSONALIZADO TIPO HUD */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050508; }
+        ::-webkit-scrollbar-thumb { background: #ff3b30; border-radius: 3px; }
+
+        /* GLOWS DINÁMICOS Y LUCES LED */
+        .glow-red { box-shadow: 0 0 30px rgba(255, 59, 48, 0.25); }
+        .glow-red-strong { box-shadow: 0 0 50px rgba(255, 59, 48, 0.6); }
+        .glow-green { box-shadow: 0 0 25px rgba(52, 199, 89, 0.5); }
+        
+        .led-pulse-red { animation: ledPulseRed 1.5s infinite alternate; }
+        @keyframes ledPulseRed {
+            0% { background-color: #aa1111; box-shadow: 0 0 4px #ff3b30; }
+            100% { background-color: #ff3b30; box-shadow: 0 0 16px #ff3b30, 0 0 25px #ff3b30; }
+        }
+
+        /* TEXTURAS METÁLICAS E INDUSTRIALES */
+        .metallic-bg {
+            background-color: #0e0f14;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 0), linear-gradient(135deg, #0e0f14 0%, #060609 100%);
+            background-size: 24px 24px, 100% 100%;
+        }
+
+        /* EFECTO GLASSMORPHISM AVANZADO */
+        .glass-nav {
+            background: rgba(5, 5, 8, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .glass-card-premium {
+            background: linear-gradient(145deg, rgba(22, 23, 34, 0.6) 0%, rgba(10, 11, 16, 0.8) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .glass-card-premium:hover {
+            border-color: rgba(255, 59, 48, 0.35);
+            box-shadow: 0 20px 40px rgba(255, 59, 48, 0.12);
+            transform: translateY(-5px) scale(1.01);
+        }
+
+        /* MARQUEE INFINITO - TRABAJAMOS CON */
+        @keyframes marqueeLoop {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee { animation: marqueeLoop 25s linear infinite; }
+        .animate-marquee:hover { animation-play-state: paused; }
+
+        /* TICKER HERO ANIMATION */
+        @keyframes tickerEngine {
+            0%, 22% { transform: translateY(0); }
+            25%, 47% { transform: translateY(-25%); }
+            50%, 72% { transform: translateY(-50%); }
+            75%, 97% { transform: translateY(-75%); }
+            100% { transform: translateY(0); }
+        }
+        .hud-ticker { animation: tickerEngine 10s infinite ease-in-out; }
+
+        /* CAPAS DE PARTÍCULAS BACKGROUND CANVAS */
+        .particle-layer { pointer-events: none; mix-blend-mode: screen; }
+    </style>
+</head>
+<body class="bg-darkBg text-white font-inter overflow-x-hidden antialiased selection:bg-autoRed selection:text-white">
+
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-orange-600 via-autoRed to-red-500 z-50 w-0 transition-all duration-100 shadow-[0_0_12px_#ff3b30]"></div>
+
+    <div class="fixed bottom-6 right-6 z-40 flex items-center group">
+        <span class="mr-3 bg-darkBg/90 border border-neonGreen/30 text-white font-rajdhani font-bold text-sm uppercase px-4 py-1.5 opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all duration-300 pointer-events-none tracking-widest shadow-[0_0_15px_rgba(52,199,89,0.2)]">
+            Diagnóstico Inmediato
+        </span>
+        <a href="https://wa.me/528711234567" target="_blank" class="w-14 h-14 bg-neonGreen text-white rounded-full flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(52,199,89,0.4)] hover:shadow-[0_0_35px_rgba(52,199,89,0.8)] transition-all duration-300 relative group-hover:scale-110">
+            <div class="absolute inset-0 bg-neonGreen rounded-full animate-ping opacity-20"></div>
+            <i class="fa-brands fa-whatsapp relative z-10"></i>
+        </a>
+    </div>
+
+    <svg class="hidden">
+        <g id="tg-brand-logo">
+            <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="2" class="text-autoRed" opacity="0.8"/>
+            <path d="M50,8 L50,14 M50,86 L50,92 M8,50 L14,50 M86,50 L92,50 M20,20 L25,25 M75,75 L80,80 M20,80 L25,75 M75,20 L80,25" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="text-autoRed"/>
+            <path d="M35,65 L65,35" stroke="currentColor" stroke-width="4" stroke-linecap="round" class="text-white/40"/>
+            <text x="49" y="58" font-family='Orbitron', sans-serif font-size="28" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="-2">TG</text>
+        </g>
+    </svg>
+
+    <div id="cinema-intro" class="fixed inset-0 z-50 flex flex-col justify-center items-center bg-[#030305] overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,59,48,0.18)_0%,transparent_60%)]"></div>
+        <div class="absolute inset-0 opacity-40">
+            <canvas id="intro-particles-canvas"></canvas>
+        </div>
+        <div class="text-center z-10 space-y-6 px-4">
+            <div id="intro-logo-container" class="flex justify-center mb-2 opacity-0 scale-90">
+                <svg viewBox="0 0 100 100" class="w-24 h-24"><use href="#tg-brand-logo"/></svg>
+            </div>
+            <h2 id="intro-logo-text" class="text-5xl md:text-8xl font-orbitron font-900 tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-300 to-white drop-shadow-[0_0_30px_rgba(255,255,255,0.15)] uppercase opacity-0">
+                TALLER GÓMEZ
+            </h2>
+            <div id="intro-sub" class="font-rajdhani text-lg md:text-2xl tracking-[0.6em] text-autoRed font-bold uppercase opacity-0">
+                ALTA INGENIERÍA AUTOMOTRIZ
+            </div>
+            <div id="intro-loader" class="w-64 h-[2px] bg-white/5 mx-auto mt-8 relative overflow-hidden rounded-full">
+                <div class="absolute inset-y-0 left-0 bg-autoRed w-0 dynamic-bar shadow-[0_0_15px_#ff3b30]"></div>
+            </div>
+        </div>
+    </div>
+
+    <header id="main-header" class="fixed top-0 left-0 w-full z-40 border-b border-white/5 px-6 lg:px-12 py-5 flex justify-between items-center transition-all duration-500 glass-nav">
+        <a href="#" class="flex items-center gap-3 group">
+            <svg viewBox="0 0 100 100" class="w-10 h-10 group-hover:rotate-45 transition-transform duration-500"><use href="#tg-brand-logo"/></svg>
+            <span class="font-orbitron font-900 text-xl tracking-wider text-white">TALLER GÓMEZ</span>
+        </a>
+        
+        <nav class="hidden lg:flex space-x-8 font-rajdhani text-sm font-bold tracking-[0.2em] uppercase relative z-10">
+            <a href="#panel" class="nav-link text-white hover:text-autoRed transition-colors py-1 relative">HUD PANEL</a>
+            <a href="#proceso" class="nav-link text-white/70 hover:text-autoRed transition-colors py-1 relative">PROCESO</a>
+            <a href="#servicios" class="nav-link text-white/70 hover:text-autoRed transition-colors py-1 relative">SERVICIOS</a>
+            <a href="#antes-despues" class="nav-link text-white/70 hover:text-autoRed transition-colors py-1 relative">DINÁMICA</a>
+            <a href="#motor" class="nav-link text-white/70 hover:text-autoRed transition-colors py-1 relative">ESTRUCTURA</a>
+            <a href="#showroom" class="nav-link text-white/70 hover:text-autoRed transition-colors py-1 relative">SHOWROOM</a>
+        </nav>
+        
+        <a href="#contacto" class="font-rajdhani font-bold tracking-widest bg-autoRed hover:bg-red-700 text-white px-6 py-2.5 transition-all duration-300 shadow-[0_0_20px_rgba(255,59,48,0.3)] hover:shadow-[0_0_35px_rgba(255,59,48,0.7)] border-l-4 border-white flex items-center gap-2">
+            <i class="fa-solid fa-bolt text-xs"></i> CENTRAL DE DIAGNÓSTICO
+        </a>
+    </header>
+
+    <section id="panel" class="relative min-h-screen pt-24 flex flex-col justify-center items-center overflow-hidden bg-darkBg">
+        <div class="absolute inset-0 z-0 overflow-hidden opacity-35 mix-blend-screen">
+            <video autoplay loop muted playsinline class="w-full h-full object-cover scale-105">
+                <source src="https://player.vimeo.com/external/435674703.hd.mp4?s=6f41443d3b769ad2e6261f95305141ff8e919ba1&profile_id=170&oauth2_token_id=57447761" type="video/mp4">
+            </video>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/60 to-darkBg z-10"></div>
+        
+        <canvas id="hero-particles" class="absolute inset-0 z-10 particle-layer opacity-40"></canvas>
+
+        <div class="w-full max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-12 z-20 items-center relative mt-4">
+            <div class="space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-autoRed/10 border border-autoRed/30 font-rajdhani text-autoRed tracking-widest text-xs font-bold uppercase">
+                    <span class="w-2 h-2 rounded-full led-pulse-red"></span> TELEMETRÍA CORE OPERATIVA EN VIVO
+                </div>
+                <h1 class="font-orbitron text-4xl md:text-6xl font-900 leading-tight uppercase tracking-tight">
+                    PRECISIÓN ABSOLUTA <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-autoRed to-orange-600 font-black">SIN COMPROMISOS</span>
+                </h1>
+                
+                <div class="border-l-2 border-autoRed pl-4 h-12 overflow-hidden relative">
+                    <div class="hud-ticker font-rajdhani text-xl text-gray-400 font-bold uppercase space-y-1">
+                        <div class="text-white"><i class="fa-solid fa-microchip text-autoRed mr-2"></i> ESCANEO Y PROGRAMACIÓN OEM</div>
+                        <div class="text-white"><i class="fa-solid fa-gauge-high text-autoRed mr-2"></i> POTENCIACIÓN DE MOTORES CORSA</div>
+                        <div class="text-white"><i class="fa-solid fa-circle-nodes text-autoRed mr-2"></i> DINÁMICA DE CHASIS Y SUSPENSIÓN</div>
+                        <div class="text-white"><i class="fa-solid fa-shield-halved text-autoRed mr-2"></i> CERTIFICACIÓN Y COBERTURA DIGITAL</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center justify-center py-6 relative">
+                <div class="relative w-80 h-80 md:w-[420px] md:h-[420px] flex items-center justify-center border border-white/5 rounded-full p-4 bg-graphite/20 backdrop-blur-sm shadow-[0_0_60px_rgba(255,59,48,0.08)]">
+                    <svg class="absolute inset-0 w-full h-full transform -rotate-90 scale-95" viewBox="0 0 200 200">
+                        <circle cx="100" cy="100" r="85" stroke="#111218" stroke-width="6" fill="none"/>
+                        <circle id="rpm-dial" cx="100" cy="100" r="85" stroke="#ff3b30" stroke-width="8" stroke-dasharray="534" stroke-dashoffset="534" stroke-linecap="round" fill="none" class="transition-all duration-300 drop-shadow-[0_0_8px_#ff3b30]"/>
+                    </svg>
+                    <div class="text-center z-10">
+                        <div class="font-rajdhani text-gray-500 font-bold tracking-[0.2em] text-xs uppercase mb-1">RANGO REVOLUCIONES</div>
+                        <div id="speedo-num" class="font-orbitron text-7xl md:text-8xl font-900 text-white tracking-tighter">0.0</div>
+                        <div class="font-rajdhani text-autoRed font-bold text-lg tracking-widest mt-1">RPM x1000</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card-premium p-6 space-y-6 relative border-t-2 border-t-autoRed">
+                <h3 class="font-orbitron font-bold tracking-wider text-white border-b border-white/5 pb-3 flex justify-between items-center text-xs">
+                    <span>LECTURA MODULAR ECU</span> <span class="text-neonGreen flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-neonGreen animate-pulse"></span> ONLINE</span>
+                </h3>
+                <div class="space-y-5 font-rajdhani">
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5 text-gray-400 font-bold tracking-widest"><span>TERMÓMETRO DE REFRIGERANTE</span> <span id="temp-val" class="text-white">--°C</span></div>
+                        <div class="w-full bg-black/50 h-2 p-[2px] border border-white/5"><div class="bg-gradient-to-r from-blue-500 to-autoRed h-full transition-all duration-1000" style="width: 82%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5 text-gray-400 font-bold tracking-widest"><span>TELEMETRÍA DE RED ELÉCTRICA</span> <span id="elec-val" class="text-white">--V</span></div>
+                        <div class="w-full bg-black/50 h-2 p-[2px] border border-white/5"><div class="bg-autoRed h-full transition-all duration-1000" style="width: 90%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5 text-gray-400 font-bold tracking-widest"><span>PRESIÓN DE CARGA HIDRÁULICA</span> <span id="oil-val" class="text-white">4.4 BAR</span></div>
+                        <div class="w-full bg-black/50 h-2 p-[2px] border border-white/5"><div class="bg-autoRed h-full transition-all duration-1000" style="width: 70%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="proceso" class="py-32 bg-graphite relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-darkBg to-transparent z-10"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-20">
+            <div class="text-center mb-20">
+                <p class="font-rajdhani text-autoRed font-bold tracking-[0.4em] uppercase text-xs">// ARQUITECTURA DE TRABAJO</p>
+                <h2 class="font-orbitron text-3xl md:text-5xl font-900 uppercase mt-2">MÉTODO DE PRECISIÓN SECUENCIAL</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-6 relative">
+                <div class="process-step group bg-darkBg border-t-2 border-white/5 hover:border-autoRed p-6 transition-all duration-500 relative">
+                    <div class="font-orbitron text-xs font-bold text-autoRed">SEC_01 //</div>
+                    <div class="text-white text-3xl my-5 group-hover:text-autoRed transition-colors duration-300"><i class="fa-solid fa-car"></i></div>
+                    <h4 class="font-orbitron text-base font-bold uppercase mb-2 text-white">Recepción de Unidad</h4>
+                    <p class="text-gray-400 text-xs leading-relaxed font-inter">Inspección perimetral y registro estructural en ecosistema digital propio.</p>
+                </div>
+                <div class="process-step group bg-darkBg border-t-2 border-white/5 hover:border-autoRed p-6 transition-all duration-500 relative">
+                    <div class="font-orbitron text-xs font-bold text-autoRed">SEC_02 //</div>
+                    <div class="text-white text-3xl my-5 group-hover:text-autoRed transition-colors duration-300"><i class="fa-solid fa-microchip"></i></div>
+                    <h4 class="font-orbitron text-base font-bold uppercase mb-2 text-white">Escaneo Computarizado</h4>
+                    <p class="text-gray-400 text-xs leading-relaxed font-inter">Extracción completa de logs y mapeo de fallas intermitentes mediante interfaz OBD.</p>
+                </div>
+                <div class="process-step group bg-darkBg border-t-2 border-white/5 hover:border-autoRed p-6 transition-all duration-500 relative">
+                    <div class="font-orbitron text-xs font-bold text-autoRed">SEC_03 //</div>
+                    <div class="text-white text-3xl my-5 group-hover:text-autoRed transition-colors duration-300"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <h4 class="font-orbitron text-base font-bold uppercase mb-2 text-white">Presupuesto Transparente</h4>
+                    <p class="text-gray-400 text-xs leading-relaxed font-inter">Desglose estricto de componentes mecánicos y horas de ingeniería aplicadas.</p>
+                </div>
+                <div class="process-step group bg-darkBg border-t-2 border-white/5 hover:border-autoRed p-6 transition-all duration-500 relative">
+                    <div class="font-orbitron text-xs font-bold text-autoRed">SEC_04 //</div>
+                    <div class="text-white text-3xl my-5 group-hover:text-autoRed transition-colors duration-300"><i class="fa-solid fa-screws-into-thing"></i></div>
+                    <h4 class="font-orbitron text-base font-bold uppercase mb-2 text-white">Intervención Avanzada</h4>
+                    <p class="text-gray-400 text-xs leading-relaxed font-inter">Reparación técnica de alta gama con calibraciones de torque especificadas por fabricante.</p>
+                </div>
+                <div class="process-step group bg-darkBg border-t-2 border-white/5 hover:border-autoRed p-6 transition-all duration-500 relative">
+                    <div class="font-orbitron text-xs font-bold text-autoRed">SEC_05 //</div>
+                    <div class="text-white text-3xl my-5 group-hover:text-autoRed transition-colors duration-300"><i class="fa-solid fa-circle-check"></i></div>
+                    <h4 class="font-orbitron text-base font-bold uppercase mb-2 text-white">Control y Certificación</h4>
+                    <p class="text-gray-400 text-xs leading-relaxed font-inter">Pruebas dinámicas de estrés en ruta y expedición de póliza de garantía extendida.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="py-32 bg-darkBg relative">
+        <canvas id="services-particles" class="absolute inset-0 z-10 particle-layer opacity-25"></canvas>
+        <div class="max-w-7xl mx-auto px-6 relative z-20">
+            <div class="text-center mb-20">
+                <p class="font-rajdhani text-autoRed font-bold tracking-[0.4em] uppercase text-xs">// MÓDULOS DE INGENIERÍA</p>
+                <h2 class="font-orbitron text-3xl md:text-5xl font-900 uppercase mt-2">ESPECIALIDADES MECÁNICAS DISPONIBLES</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="service-card glass-card-premium p-8 relative flex flex-col justify-between h-80 border-b-2 border-b-autoRed">
+                    <div>
+                        <div class="text-autoRed text-4xl mb-5"><i class="fa-solid fa-wrench"></i></div>
+                        <h3 class="font-orbitron font-bold text-lg uppercase text-white mb-3">Mecánica General</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed font-inter">Ajustes estructurales complejos, tren motriz y sincronización milimétrica de componentes internos.</p>
+                    </div>
+                    <div class="font-rajdhani text-autoRed font-bold tracking-widest text-xs uppercase">MOD_SYS // 01</div>
+                </div>
+                <div class="service-card glass-card-premium p-8 relative flex flex-col justify-between h-80 border-b-2 border-b-white/20">
+                    <div>
+                        <div class="text-autoRed text-4xl mb-5"><i class="fa-solid fa-compact-disc"></i></div>
+                        <h3 class="font-orbitron font-bold text-lg uppercase text-white mb-3">Sistemas de Frenos</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed font-inter">Rectificación balística de discos, cambio de balatas cerámicas y purga hidráulica electrónica ABS.</p>
+                    </div>
+                    <div class="font-rajdhani text-gray-500 font-bold tracking-widest text-xs uppercase">MOD_BRAKE // 02</div>
+                </div>
+                <div class="service-card glass-card-premium p-8 relative flex flex-col justify-between h-80 border-b-2 border-b-white/20">
+                    <div>
+                        <div class="text-autoRed text-4xl mb-5"><i class="fa-solid fa-car-tunnel"></i></div>
+                        <h3 class="font-orbitron font-bold text-lg uppercase text-white mb-3">Suspensión Dinámica</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed font-inter">Instalación de amortiguadores pilotados, alineaciones y control adaptativo de estabilidad.</p>
+                    </div>
+                    <div class="font-rajdhani text-gray-500 font-bold tracking-widest text-xs uppercase">MOD_SUSP // 03</div>
+                </div>
+                <div class="service-card glass-card-premium p-8 relative flex flex-col justify-between h-80 border-b-2 border-b-white/20">
+                    <div>
+                        <div class="text-autoRed text-4xl mb-5"><i class="fa-solid fa-gauge"></i></div>
+                        <h3 class="font-orbitron font-bold text-lg uppercase text-white mb-3">Afinación de Rendimiento</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed font-inter">Optimización ultrasónica de inyectores, cambio de fluidos sintéticos y bujías de iridio.</p>
+                    </div>
+                    <div class="font-rajdhani text-gray-500 font-bold tracking-widest text-xs uppercase">MOD_TUNING // 04</div>
+                </div>
+                <div class="service-card glass-card-premium p-8 relative flex flex-col justify-between h-80 border-b-2 border-b-white/20">
+                    <div>
+                        <div class="text-autoRed text-4xl mb-5"><i class="fa-solid fa-desktop"></i></div>
+                        <h3 class="font-orbitron font-bold text-lg uppercase text-white mb-3">Diagnóstico Avanzado</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed font-inter">Lectura computarizada profunda mediante escáneres OEM para marcas de alta gama.</p>
+                    </div>
+                    <div class="font-rajdhani text-gray-500 font-bold tracking-widest text-xs uppercase">MOD_DIAG // 05</div>
+                </div>
+                <div class="service-card glass-card-premium p-8 relative flex flex-col justify-between h-80 border-b-2 border-b-white/20">
+                    <div>
+                        <div class="text-autoRed text-4xl mb-5"><i class="fa-solid fa-bolt-lightning"></i></div>
+                        <h3 class="font-orbitron font-bold text-lg uppercase text-white mb-3">Red Eléctrica</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed font-inter">Solución de cortos internos, módulos de confort y restauración de alternadores.</p>
+                    </div>
+                    <div class="font-rajdhani text-gray-500 font-bold tracking-widest text-xs uppercase">MOD_ELEC // 06</div>
+                </div>
+                <div class="service-card glass-card-premium p-8 relative flex flex-col justify-between h-80 border-b-2 border-b-white/20">
+                    <div>
+                        <div class="text-autoRed text-4xl mb-5"><i class="fa-solid fa-snowflake"></i></div>
+                        <h3 class="font-orbitron font-bold text-lg uppercase text-white mb-3">Climatización Avanzada</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed font-inter">Carga controlada de gas refrigerante R134a, detección ultravioleta de fugas y desinfección.</p>
+                    </div>
+                    <div class="font-rajdhani text-gray-500 font-bold tracking-widest text-xs uppercase">MOD_HVAC // 07</div>
+                </div>
+                <div class="service-card glass-card-premium p-8 relative flex flex-col justify-between h-80 border-b-2 border-b-white/20">
+                    <div>
+                        <div class="text-autoRed text-4xl mb-5"><i class="fa-solid fa-oil-can"></i></div>
+                        <h3 class="font-orbitron font-bold text-lg uppercase text-white mb-3">Lubricación Certificada</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed font-inter">Cambios de fluidos hidrofraccionados homologados para la protección contra el desgaste.</p>
+                    </div>
+                    <div class="font-rajdhani text-gray-500 font-bold tracking-widest text-xs uppercase">MOD_LUB // 08</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-graphite border-y border-white/5 overflow-hidden relative">
+        <div class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-graphite to-transparent z-10"></div>
+        <div class="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-graphite to-transparent z-10"></div>
+        <div class="max-w-7xl mx-auto px-6 mb-6">
+            <span class="font-rajdhani text-gray-500 font-bold tracking-[0.3em] text-xs uppercase">COMPATIBILIDAD ELECTRÓNICA OEM MÁXIMA</span>
+        </div>
+        <div class="flex whitespace-nowrap overflow-hidden">
+            <div class="flex space-x-16 items-center animate-marquee font-orbitron font-bold text-lg tracking-[0.2em] text-white/40">
+                <span>TOYOTA</span><span>HONDA</span><span>NISSAN</span><span>FORD</span><span>CHEVROLET</span><span>VOLKSWAGEN</span><span>BMW</span><span>AUDI</span><span>MERCEDES-BENZ</span>
+                <span>TOYOTA</span><span>HONDA</span><span>NISSAN</span><span>FORD</span><span>CHEVROLET</span><span>VOLKSWAGEN</span><span>BMW</span><span>AUDI</span><span>MERCEDES-BENZ</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="antes-despues" class="py-32 bg-darkBg relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-4">
+                <div>
+                    <p class="font-rajdhani text-autoRed font-bold tracking-[0.4em] uppercase text-xs">// CONTROLES DE CALIDAD COMPROBADOS</p>
+                    <h2 class="font-orbitron text-3xl md:text-5xl font-900 uppercase mt-2">RESTAURACIÓN Y DETALLADO AVANZADO</h2>
+                </div>
+                <div class="font-rajdhani text-xs text-gray-500 font-bold uppercase tracking-widest border border-white/10 px-4 py-2">
+                    ARRASTRA EL SLIDER CENTRAL
+                </div>
+            </div>
+
+            <div id="before-after-slider" class="w-full h-[350px] md:h-[600px] relative overflow-hidden border border-white/10 select-none cursor-ew-resize">
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&q=80&w=1600" class="w-full h-full object-cover pointer-events-none" alt="Después Detallado Automotriz">
+                    <span class="absolute bottom-6 right-6 font-orbitron font-bold text-xs bg-autoRed px-3 py-1 z-20 tracking-widest">DESPUÉS (CORRECCIÓN PREMIUM)</span>
+                </div>
+                <div id="before-image-wrap" class="absolute inset-0 z-10 w-1/2 overflow-hidden border-r-2 border-autoRed shadow-[5px_0_20px_rgba(255,59,48,0.4)]">
+                    <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&q=80&w=1600" class="w-full h-full object-cover pointer-events-none filter grayscale contrast-125 brightness-50" style="max-width: none;" id="before-img-raw">
+                    <span class="absolute bottom-6 left-6 font-orbitron font-bold text-xs bg-black/80 border border-white/10 px-3 py-1 tracking-widest">ANTES DE INTERVENCIÓN</span>
+                </div>
+                <div id="slider-handle" class="absolute top-0 bottom-0 left-1/2 w-1 bg-autoRed z-20 pointer-events-none">
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-autoRed text-white rounded-full flex items-center justify-center font-bold shadow-[0_0_20px_#ff3b30] border-2 border-white text-xs">
+                        <i class="fa-solid fa-arrows-left-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="motor" class="py-32 bg-graphite relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="relative flex justify-center items-center h-[500px] border border-white/5 bg-darkBg/60 p-4 overflow-hidden glow-red-container">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,59,48,0.12)_0%,transparent_70%)]"></div>
+                
+                <div class="absolute w-80 h-80 border-2 border-dashed border-autoRed/10 rounded-full animate-spin [animation-duration:30s]"></div>
+                <div class="absolute w-60 h-60 border border-white/5 rounded-full animate-spin [animation-duration:15s] reverse"></div>
+                
+                <div class="engine-node absolute top-[28%] left-[32%] z-20 cursor-pointer" data-info="info-frenos">
+                    <div class="w-5 h-5 bg-autoRed rounded-full animate-ping absolute opacity-75"></div>
+                    <div class="w-5 h-5 bg-autoRed rounded-full relative border-2 border-white flex items-center justify-center shadow-[0_0_15px_#ff3b30]"></div>
+                    <span class="absolute left-7 top-[-2px] font-orbitron font-bold text-[10px] bg-black px-2 py-0.5 border border-white/10 tracking-widest text-white">SYS_FRENOS</span>
+                </div>
+                <div class="engine-node absolute top-[52%] right-[28%] z-20 cursor-pointer" data-info="info-suspension">
+                    <div class="w-5 h-5 bg-autoRed rounded-full animate-ping absolute opacity-75"></div>
+                    <div class="w-5 h-5 bg-autoRed rounded-full relative border-2 border-white flex items-center justify-center shadow-[0_0_15px_#ff3b30]"></div>
+                    <span class="absolute left-7 top-[-2px] font-orbitron font-bold text-[10px] bg-black px-2 py-0.5 border border-white/10 tracking-widest text-white">SYS_SUSPENSIÓN</span>
+                </div>
+                <div class="engine-node absolute bottom-[32%] left-[46%] z-20 cursor-pointer" data-info="info-ecu">
+                    <div class="w-5 h-5 bg-autoRed rounded-full animate-ping absolute opacity-75"></div>
+                    <div class="w-5 h-5 bg-autoRed rounded-full relative border-2 border-white flex items-center justify-center shadow-[0_0_15px_#ff3b30]"></div>
+                    <span class="absolute left-7 top-[-2px] font-orbitron font-bold text-[10px] bg-black px-2 py-0.5 border border-white/10 tracking-widest text-white">SYS_DIAG_ECU</span>
+                </div>
+
+                <i class="fa-solid fa-car-burst text-white/5 text-[18rem] absolute transform -rotate-12"></i>
+            </div>
+
+            <div class="space-y-6">
+                <div class="font-rajdhani text-autoRed font-bold tracking-[0.3em] text-xs uppercase">// DIAGNÓSTICO DIGITAL ESTRUCTURAL</div>
+                <h3 class="font-orbitron text-3xl md:text-4xl font-900 uppercase">ANÁLISIS COMPLETO DE COMPONENTES</h3>
+                <p class="text-gray-400 font-inter text-sm leading-relaxed">Seleccione cualquiera de los nodos activos en el panel holográfico izquierdo para interrogar la base de datos de tolerancias de la computadora.</p>
+                
+                <div class="border border-white/10 p-6 bg-darkBg/90 min-h-[160px] relative transition-all duration-300 shadow-[inset_0_0_30px_rgba(255,59,48,0.03)]" id="engine-display-box">
+                    <div class="absolute top-0 right-0 bg-autoRed/20 text-autoRed font-rajdhani text-[10px] px-3 py-1 uppercase tracking-widest font-bold border-l border-b border-white/10">TELEMETRÍA EN DIRECTO</div>
+                    <div id="engine-info-content" class="space-y-3">
+                        <h4 class="font-orbitron text-base text-white/40 font-bold uppercase tracking-wider">// AGUARDANDO COMANDO INTERACTIVO</h4>
+                        <p class="text-gray-500 text-xs font-inter leading-relaxed">Haga clic sobre un marcador de chasis para cargar el flujo de datos específico y los parámetros de ingeniería aplicados por nuestros especialistas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-darkBg relative border-y border-white/5">
+        <canvas id="stats-particles" class="absolute inset-0 z-10 particle-layer opacity-30"></canvas>
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center relative z-20">
+            <div class="stat-item space-y-3 p-6 bg-graphite/40 border border-white/5 relative overflow-hidden group">
+                <div class="absolute top-0 left-0 h-1 bg-autoRed w-12 group-hover:w-full transition-all duration-500"></div>
+                <div class="font-rajdhani text-gray-500 font-bold tracking-widest text-xs uppercase">TRAYECTORIA TRACK</div>
+                <div class="font-orbitron text-4xl md:text-5xl font-900 text-white flex items-center justify-center gap-1 drop-shadow-[0_0_10px_rgba(255,255,255,0.1)]">
+                    <span class="count-up" data-val="15">0</span><span class="text-autoRed font-light">+</span>
+                </div>
+                <div class="font-rajdhani text-gray-400 font-bold uppercase text-[11px] tracking-wider">Años de Certificación Oficial</div>
+            </div>
+            <div class="stat-item space-y-3 p-6 bg-graphite/40 border border-white/5 relative overflow-hidden group">
+                <div class="absolute top-0 left-0 h-1 bg-autoRed w-12 group-hover:w-full transition-all duration-500"></div>
+                <div class="font-rajdhani text-gray-500 font-bold tracking-widest text-xs uppercase">UNIDADES DIAGNOSTICADAS</div>
+                <div class="font-orbitron text-4xl md:text-5xl font-900 text-white flex items-center justify-center gap-1 drop-shadow-[0_0_10px_rgba(255,255,255,0.1)]">
+                    <span class="count-up" data-val="5000">0</span><span class="text-autoRed font-light">+</span>
+                </div>
+                <div class="font-rajdhani text-gray-400 font-bold uppercase text-[11px] tracking-wider">Vehículos de Alta Gama Atendidos</div>
+            </div>
+            <div class="stat-item space-y-3 p-6 bg-graphite/40 border border-white/5 relative overflow-hidden group">
+                <div class="absolute top-0 left-0 h-1 bg-autoRed w-12 group-hover:w-full transition-all duration-500"></div>
+                <div class="font-rajdhani text-gray-500 font-bold tracking-widest text-xs uppercase">EFICIENCIA EN DIAGNÓSTICO</div>
+                <div class="font-orbitron text-4xl md:text-5xl font-900 text-white flex items-center justify-center gap-1 drop-shadow-[0_0_10px_rgba(255,255,255,0.1)]">
+                    <span class="count-up" data-val="98">0</span><span class="text-autoRed font-light">%</span>
+                </div>
+                <div class="font-rajdhani text-gray-400 font-bold uppercase text-[11px] tracking-wider">Índice de Precisión Exenta de Errores</div>
+            </div>
+            <div class="stat-item space-y-3 p-6 bg-graphite/40 border border-white/5 relative overflow-hidden group">
+                <div class="absolute top-0 left-0 h-1 bg-autoRed w-12 group-hover:w-full transition-all duration-500"></div>
+                <div class="font-rajdhani text-gray-500 font-bold tracking-widest text-xs uppercase">RESPUESTA CRÍTICA SLA</div>
+                <div class="font-orbitron text-4xl md:text-5xl font-900 text-white flex items-center justify-center gap-1 drop-shadow-[0_0_10px_rgba(255,255,255,0.1)]">
+                    <span class="count-up" data-val="24">0</span><span class="text-autoRed font-light">H</span>
+                </div>
+                <div class="font-rajdhani text-gray-400 font-bold uppercase text-[11px] tracking-wider">Límite de Entrega de Dictamen Técnico</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 bg-graphite relative overflow-hidden border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+                <div class="space-y-4">
+                    <p class="font-rajdhani text-autoRed font-bold tracking-[0.4em] uppercase text-xs">// GARANTÍAS INSTITUCIONALES</p>
+                    <h3 class="font-orbitron text-3xl md:text-4xl font-900 uppercase">RESPALDO INTEGRAL COMPROBADO</h3>
+                    <p class="text-gray-400 font-inter text-sm leading-relaxed">Nuestra infraestructura técnica obedece a normativas internacionales de control y auditoría automotriz premium.</p>
+                </div>
+                <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="p-6 bg-darkBg border border-white/5 flex items-start gap-4">
+                        <div class="text-autoRed text-2xl mt-1"><i class="fa-solid fa-user-shield"></i></div>
+                        <div>
+                            <h4 class="font-orbitron font-bold text-sm text-white uppercase tracking-wider">Técnicos Certificados</h4>
+                            <p class="text-gray-400 text-xs font-inter mt-1 leading-relaxed">Personal entrenado directamente bajo estándares de fabricantes internacionales.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-darkBg border border-white/5 flex items-start gap-4">
+                        <div class="text-autoRed text-2xl mt-1"><i class="fa-solid fa-desktop"></i></div>
+                        <div>
+                            <h4 class="font-orbitron font-bold text-sm text-white uppercase tracking-wider">Diagnóstico Computarizado</h4>
+                            <p class="text-gray-400 text-xs font-inter mt-1 leading-relaxed">Sistemas de escaneo avanzados capaces de mapear fallos en cualquier bus de datos.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-darkBg border border-white/5 flex items-start gap-4">
+                        <div class="text-autoRed text-2xl mt-1"><i class="fa-solid fa-box-open"></i></div>
+                        <div>
+                            <h4 class="font-orbitron font-bold text-sm text-white uppercase tracking-wider">Refacciones Originales</h4>
+                            <p class="text-gray-400 text-xs font-inter mt-1 leading-relaxed">Instalación exclusiva de componentes validados de fábrica con trazabilidad de origen.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-darkBg border border-white/5 flex items-start gap-4">
+                        <div class="text-autoRed text-2xl mt-1"><i class="fa-solid fa-file-signature"></i></div>
+                        <div>
+                            <h4 class="font-orbitron font-bold text-sm text-white uppercase tracking-wider">Garantía por Escrito</h4>
+                            <p class="text-gray-400 text-xs font-inter mt-1 leading-relaxed">Cada orden de servicio concluida respalda su cobertura de manera legal y digital.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="showroom" class="py-32 bg-darkBg overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 gap-4">
+                <div>
+                    <p class="font-rajdhani text-autoRed font-bold tracking-[0.4em] uppercase text-xs">REGISTRO DE OPERACIONES SHOWROOM</p>
+                    <h2 class="font-orbitron text-3xl md:text-5xl font-900 uppercase mt-2">ZONA DE OPERACIONES PREMIUM</h2>
+                </div>
+                <span class="font-rajdhani text-xs text-gray-500 font-bold tracking-widest border border-white/10 px-4 py-2">FOTOGRAFÍA LIVE // REPARACIONES REALES</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[250px] md:auto-rows-[320px]">
+                <div class="md:col-span-2 overflow-hidden relative group border border-white/10 cursor-pointer gallery-trigger" data-img="https://images.unsplash.com/photo-1616788494707-ec28f08d05a1?auto=format&fit=crop&q=80&w=1200" data-title="Mecánica de Competición">
+                    <img src="https://images.unsplash.com/photo-1616788494707-ec28f08d05a1?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-75 group-hover:brightness-95" alt="Supercar Diagnóstico">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-6 left-6 font-orbitron text-sm font-bold tracking-wider text-white flex items-center gap-2">
+                        <i class="fa-solid fa-expand text-autoRed text-xs"></i> MECÁNICA DE COMPETICIÓN
+                    </div>
+                </div>
+                <div class="overflow-hidden relative group border border-white/10 cursor-pointer gallery-trigger" data-img="https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&q=80&w=800" data-title="Ingeniería de Planta Motriz">
+                    <img src="https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-75 group-hover:brightness-95" alt="Engine block">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-6 left-6 font-orbitron text-sm font-bold tracking-wider text-white flex items-center gap-2">
+                        <i class="fa-solid fa-expand text-autoRed text-xs"></i> INGENIERÍA DE MOTORES
+                    </div>
+                </div>
+                <div class="overflow-hidden relative group border border-white/10 cursor-pointer gallery-trigger" data-img="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&q=80&w=800" data-title="Sistemas de Frenado de Alto Rango">
+                    <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-75 group-hover:brightness-95" alt="Luxury rims">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-6 left-6 font-orbitron text-sm font-bold tracking-wider text-white flex items-center gap-2">
+                        <i class="fa-solid fa-expand text-autoRed text-xs"></i> FRENO DE ALTO RENDIMIENTO
+                    </div>
+                </div>
+                <div class="md:col-span-2 overflow-hidden relative group border border-white/10 cursor-pointer gallery-trigger" data-img="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1200" data-title="Validación Dinámica Final">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-75 group-hover:brightness-95" alt="Porsche Carrera">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90"></div>
+                    <div class="absolute bottom-6 left-6 font-orbitron text-sm font-bold tracking-wider text-white flex items-center gap-2">
+                        <i class="fa-solid fa-expand text-autoRed text-xs"></i> ENTREGAS Y CONTROL FINAL
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="lightbox-modal" class="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300">
+        <button id="lightbox-close" class="absolute top-6 right-6 text-white text-3xl hover:text-autoRed transition-colors"><i class="fa-solid fa-xmark"></i></button>
+        <div class="max-w-4xl w-full flex flex-col items-center space-y-4">
+            <img id="lightbox-img" src="" class="max-h-[80vh] object-contain border border-white/10 shadow-2xl scale-95 transition-transform duration-300">
+            <h4 id="lightbox-caption" class="font-orbitron font-bold text-lg text-white tracking-widest uppercase"></h4>
+        </div>
+    </div>
+
+    <section class="py-32 bg-graphite relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+            <p class="font-rajdhani text-autoRed font-bold tracking-[0.4em] uppercase text-xs mb-4">COMUNIDAD DE PILOTOS SATISFECHOS</p>
+            <h2 class="font-orbitron text-3xl md:text-5xl font-900 uppercase mb-20">TESTIMONIOS DE ALTA FIDELIDAD</h2>
+            
+            <div class="relative bg-darkBg border border-white/5 p-8 md:p-14 backdrop-blur-md max-w-4xl mx-auto border-l-4 border-l-autoRed glow-red">
+                <div class="text-autoRed text-5xl mb-6 text-left opacity-25"><i class="fa-solid fa-quote-left"></i></div>
+                
+                <div class="space-y-8 text-left">
+                    <p class="text-lg md:text-2xl font-inter font-light italic leading-relaxed text-gray-200">
+                        "Llevé mi Porsche 911 GT3 RS para un fallo electrónico en la caja PDK que ningún taller lograba decodificar. En Taller Gómez utilizaron equipo OEM premium y resolvieron el problema de inmediato. La telemetría e informe digital me dejaron sin palabras. Transparencia y nivel absoluto de agencia."
+                    </p>
+                    <div class="flex items-center gap-4 border-t border-white/5 pt-8">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150" class="w-16 h-16 rounded-none object-cover border border-autoRed" alt="Carlos Mendoza">
+                        <div>
+                            <h4 class="font-orbitron font-bold text-base text-white uppercase tracking-wider">Carlos Mendoza</h4>
+                            <p class="font-rajdhani text-autoRed font-semibold tracking-widest text-xs uppercase mt-0.5">Propietario de Porsche 911 GT3 RS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-black relative border-y-2 border-autoRed overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top,rgba(255,59,48,0.18)_0%,transparent_60%)] animate-pulse"></div>
+        <div class="max-w-5xl mx-auto px-6 text-center relative z-10 space-y-8">
+            <div class="inline-flex items-center gap-3 px-5 py-2 bg-autoRed/20 border border-autoRed text-white font-orbitron font-bold text-xs tracking-[0.3em] uppercase rounded-none shadow-[0_0_15px_#ff3b30]">
+                <i class="fa-solid fa-triangle-exclamation led-pulse-red px-1 rounded-sm"></i> ALERTA DE AVERÍA VEHICULAR
+            </div>
+            <h2 class="font-orbitron text-3xl md:text-6xl font-900 tracking-tight uppercase leading-tight">
+                ¿SU VEHÍCULO PRESENTA UNA <span class="text-autoRed underline decoration-wavy decoration-1">FALLA URGENTE?</span>
+            </h2>
+            <p class="text-gray-300 font-inter text-base max-w-2xl mx-auto leading-relaxed">
+                No arriesgue los componentes internos de su motor ni comprometa la seguridad de los pasajeros en ruta. Active nuestro protocolo de asistencia técnica inmediata.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4 font-rajdhani text-lg font-bold tracking-widest uppercase">
+                <a href="tel:+528711234567" class="w-full sm:w-auto bg-white text-black hover:bg-gray-200 px-8 py-4 transition-all duration-300 shadow-[0_0_25px_rgba(255,255,255,0.2)] flex items-center justify-center gap-2 rounded-none">
+                    <i class="fa-solid fa-phone-flip text-autoRed"></i> LLAMAR AHORA MISMO
+                </a>
+                <a href="https://wa.me/528711234567" target="_blank" class="w-full sm:w-auto bg-neonGreen text-white hover:bg-green-600 px-8 py-4 transition-all duration-300 shadow-[0_0_25px_rgba(52,199,89,0.3)] flex items-center justify-center gap-2 rounded-none">
+                    <i class="fa-brands fa-whatsapp"></i> WHATSAPP URGENTE
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-32 bg-graphite relative">
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <p class="font-rajdhani text-autoRed font-bold tracking-[0.4em] uppercase text-xs">ENLACE DIRECTO TELEMETRÍA BUS CAN</p>
+                <h2 class="font-orbitron text-3xl md:text-5xl font-900 uppercase mt-2">SOLICITAR DIAGNÓSTICO DIGITAL</h2>
+            </div>
+
+            <form id="hud-form" class="bg-darkBg border border-autoRed/30 p-8 md:p-14 relative glow-red space-y-6" onsubmit="event.preventDefault(); alert('SISTEMA ECU: Datos de diagnóstico inyectados con éxito. Un ingeniero de guardia se comunicará a la brevedad.');">
+                <div class="absolute top-0 left-0 bg-autoRed text-black font-orbitron font-black text-[10px] px-4 py-1 uppercase tracking-widest">
+                    SYSTEM_INTERFACE_V2.026 // CORESYS
+                </div>
+                <div class="absolute top-0 right-4 flex gap-2 items-center h-7">
+                    <span class="w-2 h-2 rounded-full bg-neonGreen animate-pulse"></span>
+                    <span class="font-rajdhani text-[10px] text-gray-400 font-bold uppercase tracking-widest">CANAL_ESTABLE</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
+                    <div class="space-y-1 relative">
+                        <label class="font-rajdhani font-bold uppercase tracking-widest text-[11px] text-gray-400 block">Piloto / Nombre Completo</label>
+                        <input type="text" required class="w-full bg-graphite border border-white/5 focus:border-autoRed text-white px-4 py-3.5 outline-none transition-all duration-300 font-inter text-xs tracking-wider rounded-none" placeholder="Ej. Alejandro Gómez">
+                        <div class="absolute bottom-0 left-0 w-0 h-[2px] bg-autoRed transition-all duration-300 focus-line"></div>
+                    </div>
+                    <div class="space-y-1 relative">
+                        <label class="font-rajdhani font-bold uppercase tracking-widest text-[11px] text-gray-400 block">Línea Telefónica Directa</label>
+                        <input type="tel" required class="w-full bg-graphite border border-white/5 focus:border-autoRed text-white px-4 py-3.5 outline-none transition-all duration-300 font-inter text-xs tracking-wider rounded-none" placeholder="Ej. +52 871 123 4567">
+                    </div>
+                    <div class="space-y-1 relative">
+                        <label class="font-rajdhani font-bold uppercase tracking-widest text-[11px] text-gray-400 block">Marca / Vehículo</label>
+                        <input type="text" required class="w-full bg-graphite border border-white/5 focus:border-autoRed text-white px-4 py-3.5 outline-none transition-all duration-300 font-inter text-xs tracking-wider rounded-none" placeholder="Ej. Audi R8 V10">
+                    </div>
+                    <div class="space-y-1 relative">
+                        <label class="font-rajdhani font-bold uppercase tracking-widest text-[11px] text-gray-400 block">Año de Fabricación Modelo</label>
+                        <input type="number" min="1990" max="2027" required class="w-full bg-graphite border border-white/5 focus:border-autoRed text-white px-4 py-3.5 outline-none transition-all duration-300 font-inter text-xs tracking-wider rounded-none" placeholder="Ej. 2024">
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="font-rajdhani font-bold uppercase tracking-widest text-[11px] text-gray-400 block">Módulo de Servicio Asignado</label>
+                    <select class="w-full bg-graphite border border-white/5 focus:border-autoRed text-white px-4 py-3.5 outline-none transition-all duration-300 font-rajdhani font-bold text-xs tracking-wider rounded-none">
+                        <option>DIAGNÓSTICO COMPUTARIZADO AVANZADO OEM</option>
+                        <option>AFINACIÓN DE RENDIMIENTO / OPTIMIZACIÓN MOTOR</option>
+                        <option>SISTEMA COMPLETO DE FRENADO Y COMPUESTOS CERÁMICOS</option>
+                        <option>MECÁNICA PREVENTIVA O INTERVENCIÓN ESTRUCTURAL DE ALTA GAMA</option>
+                    </select>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="font-rajdhani font-bold uppercase tracking-widest text-[11px] text-gray-400 block">Sintomatología / Reporte de Falla</label>
+                    <textarea rows="4" required class="w-full bg-graphite border border-white/5 focus:border-autoRed text-white px-4 py-3.5 outline-none transition-all duration-300 font-inter text-xs tracking-wider rounded-none resize-none" placeholder="Describa el comportamiento inusual registrado por los medidores del tablero de su unidad..."></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-autoRed hover:bg-red-700 text-white font-orbitron font-black py-4.5 tracking-[0.2em] uppercase transition-all duration-300 shadow-[0_0_25px_rgba(255,59,48,0.3)] hover:shadow-[0_0_40px_rgba(255,59,48,0.7)] text-xs border-r-4 border-white">
+                    INICIAR EXTRACCIÓN Y AGENDAR DIAGNÓSTICO <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-2 min-h-[550px] border-t border-white/5">
+        <div class="relative bg-black overflow-hidden h-[380px] lg:h-auto">
+            <iframe class="w-full h-full filter invert-[92%] hue-rotate-180 contrast-125 brightness-75 opacity-50 grayscale" src="https://maps.google.com/maps?q=Blvd.%20Ej%C3%A9rcito%20Mexicano%20KM%204.5,%20G%C3%B3mez%20Palacio,%20Durango&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="absolute inset-0 pointer-events-none bg-gradient-to-r from-transparent to-darkBg/30 lg:to-transparent"></div>
+        </div>
+
+        <div class="bg-darkBg p-8 md:p-16 flex flex-col justify-center space-y-8 border-l border-white/5 relative">
+            <canvas id="footer-particles" class="absolute inset-0 z-0 particle-layer opacity-20"></canvas>
+            <div class="relative z-10">
+                <p class="font-rajdhani text-autoRed font-bold tracking-[0.2em] text-xs uppercase">// COMUNICACIÓN DIRECTA CORESYS</p>
+                <h3 class="font-orbitron text-3xl font-900 uppercase mt-1">CENTRAL DE OPERACIONES</h3>
+            </div>
+            
+            <div class="space-y-5 font-rajdhani text-base relative z-10">
+                <div class="flex items-center gap-4 group">
+                    <div class="w-12 h-12 bg-graphite border border-white/10 flex items-center justify-center text-autoRed text-lg transition-colors group-hover:border-autoRed/40"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                        <div class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">CANAL TELEFÓNICO DIRECTO</div>
+                        <a href="tel:+528711234567" class="text-white font-bold hover:text-autoRed transition-colors text-base tracking-wide">+52 (871) 123-4567</a>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 group">
+                    <div class="w-12 h-12 bg-graphite border border-white/10 flex items-center justify-center text-neonGreen text-lg transition-colors group-hover:border-neonGreen/40"><i class="fa-brands fa-whatsapp"></i></div>
+                    <div>
+                        <div class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">MÓDULO WHATSAPP SPEED</div>
+                        <a href="https://wa.me/528711234567" target="_blank" class="text-white font-bold hover:text-green-400 transition-colors text-base tracking-wide">Enviar Reporte Directo</a>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 group">
+                    <div class="w-12 h-12 bg-graphite border border-white/10 flex items-center justify-center text-autoRed text-lg transition-colors group-hover:border-autoRed/40"><i class="fa-solid fa-envelope"></i></div>
+                    <div>
+                        <div class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">CORREO ELECTRÓNICO OFICIAL</div>
+                        <a href="mailto:soporte@tallergomez.com" class="text-white font-bold hover:text-autoRed transition-colors text-base tracking-wide">soporte@tallergomez.com</a>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 group">
+                    <div class="w-12 h-12 bg-graphite border border-white/10 flex items-center justify-center text-autoRed text-lg transition-colors group-hover:border-autoRed/40"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <div class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">MATRIZ DE OPERACIONES CENTRAL</div>
+                        <p class="text-white font-bold text-sm tracking-wide leading-relaxed">Blvd. Ejército Mexicano KM 4.5, Gómez Palacio, Durango, México</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 group">
+                    <div class="w-12 h-12 bg-graphite border border-white/10 flex items-center justify-center text-autoRed text-lg transition-colors group-hover:border-autoRed/40"><i class="fa-solid fa-clock"></i></div>
+                    <div>
+                        <div class="text-[10px] text-gray-500 font-bold uppercase tracking-widest">CICLO DE GUARDIA DE PLANTA</div>
+                        <p class="text-white font-bold text-sm tracking-wide">Lun a Vie: 8:00 AM - 7:00 PM | Sáb: 8:00 AM - 2:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="metallic-bg border-t-2 border-autoRed py-16 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 items-center relative z-10">
+            <div class="flex items-center gap-3">
+                <svg viewBox="0 0 100 100" class="w-12 h-12 text-autoRed"><use href="#tg-brand-logo"/></svg>
+                <div>
+                    <div class="font-orbitron font-900 text-xl tracking-wider">TALLER GÓMEZ</div>
+                    <p class="text-[10px] text-gray-500 font-rajdhani font-bold tracking-widest uppercase mt-0.5">Ingeniería de Precisión Integrada</p>
+                </div>
+            </div>
+            <div class="font-rajdhani text-[11px] text-gray-500 font-semibold uppercase tracking-[0.2em] text-center md:text-left leading-relaxed">
+                © 2026 TALLER GÓMEZ. ARQUITECTURA DIGITAL AUTOMOTRIZ DE ALTA REPARACIÓN. TODOS LOS DERECHOS RESERVADOS.
+            </div>
+            <div class="flex space-x-3 justify-center md:justify-end">
+                <a href="#" class="w-11 h-11 bg-black border border-white/10 flex items-center justify-center text-white hover:text-autoRed hover:border-autoRed transition-all duration-300 shadow-md"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="w-11 h-11 bg-black border border-white/10 flex items-center justify-center text-white hover:text-autoRed hover:border-autoRed transition-all duration-300 shadow-md"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="w-11 h-11 bg-black border border-white/10 flex items-center justify-center text-white hover:text-autoRed hover:border-autoRed transition-all duration-300 shadow-md"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // --- ARCHITECTURE 14: ARQUITECTURA DE PARTÍCULAS MULTI-LIENZO ---
+            class ParticleSystem {
+                constructor(canvasId, baseColor = "rgba(255, 59, 48, ") {
+                    this.canvas = document.getElementById(canvasId);
+                    if (!this.canvas) return;
+                    this.ctx = this.canvas.getContext("2d");
+                    this.particles = [];
+                    this.baseColor = baseColor;
+                    this.init();
+                }
+                init() {
+                    this.resize();
+                    window.addEventListener("resize", () => this.resize());
+                    const count = this.canvas.id === "intro-particles-canvas" ? 70 : 35;
+                    for (let i = 0; i < count; i++) {
+                        this.particles.push(this.createParticle());
+                    }
+                    this.animate();
+                }
+                resize() {
+                    const parent = this.canvas.parentElement;
+                    this.canvas.width = parent.clientWidth || window.innerWidth;
+                    this.canvas.height = parent.clientHeight || window.innerHeight;
+                }
+                createParticle() {
+                    return {
+                        x: Math.random() * this.canvas.width,
+                        y: Math.random() * this.canvas.height,
+                        size: Math.random() * 1.5 + 0.8,
+                        speedY: -(Math.random() * 1.2 + 0.3),
+                        alpha: Math.random() * 0.4 + 0.1
+                    };
+                }
+                animate() {
+                    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                    this.particles.forEach(p => {
+                        p.y += p.speedY;
+                        if (p.y < 0) {
+                            p.y = this.canvas.height;
+                            p.x = Math.random() * this.canvas.width;
+                        }
+                        this.ctx.fillStyle = `${this.baseColor}${p.alpha})`;
+                        this.ctx.fillRect(p.x, p.y, p.size, p.size);
+                    });
+                    requestAnimationFrame(() => this.animate());
+                }
+            }
+
+            // Inicializar partículas en cascada por sección
+            new ParticleSystem("intro-particles-canvas");
+            new ParticleSystem("hero-particles");
+            new ParticleSystem("services-particles", "rgba(255, 255, 255, ");
+            new ParticleSystem("stats-particles");
+            new ParticleSystem("footer-particles");
+
+
+            // --- CINEMÁTICA DE INTRODUCCIÓN CON GSAP ---
+            const tlIntro = gsap.timeline({
+                onComplete: () => {
+                    document.getElementById("cinema-intro").style.display = "none";
+                    startHeroTelemetry(); // Disparar la aceleración del velocímetro
+                }
+            });
+
+            tlIntro.to(".dynamic-bar", { width: "100%", duration: 2.0, ease: "power4.inOut" })
+                   .to("#intro-logo-container", { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, "-=1.2")
+                   .to("#intro-logo-text", { opacity: 1, duration: 0.5 }, "-=0.9")
+                   .to("#intro-sub", { opacity: 1, duration: 0.5 }, "-=0.7")
+                   .to("#cinema-intro", { opacity: 0, duration: 0.6, ease: "power2.out" });
+
+
+            // --- 5. LÓGICA DE LA BARRA DE PROGRESO DE SCROLL ---
+            window.addEventListener("scroll", () => {
+                const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+                if (totalHeight > 0) {
+                    const progress = (window.pageYOffset / totalHeight) * 100;
+                    document.getElementById("scroll-progress").style.width = `${progress}%`;
+                }
+            });
+
+
+            // --- 4. CONTROLADOR DINÁMICO DE NAVBAR (GLASSMORPHISM SCROLL SHIFT) ---
+            const header = document.getElementById("main-header");
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 50) {
+                    header.classList.add("py-3.5", "shadow-[0_10px_30px_rgba(0,0,0,0.8)]");
+                    header.classList.remove("py-5");
+                } else {
+                    header.classList.add("py-5");
+                    header.classList.remove("py-3.5", "shadow-[0_10px_30px_rgba(0,0,0,0.8)]");
+                }
+            });
+
+
+            // --- MONITOR EN TIEMPO REAL DEL TELEMETRÍA (HERO) ---
+            function startHeroTelemetry() {
+                const speedoNum = document.getElementById("speedo-num");
+                const rpmDial = document.getElementById("rpm-dial");
+                
+                if (speedoNum && rpmDial) {
+                    let metrics = { value: 0 };
+                    // Simulación cinemática del primer arranque del motor de carrera
+                    gsap.to(metrics, {
+                        value: 6.8,
+                        duration: 2.2,
+                        ease: "elastic.out(1, 0.8)",
+                        onUpdate: () => {
+                            speedoNum.innerText = metrics.value.toFixed(1);
+                            let strokeOffset = 534 - (534 * (metrics.value / 8));
+                            rpmDial.style.strokeDashoffset = strokeOffset;
+                        }
+                    });
+                }
+
+                // Ciclos sutiles de oscilación en vivo para emular lecturas de sensores reales
+                setInterval(() => {
+                    if (document.getElementById("temp-val")) {
+                        document.getElementById("temp-val").innerText = (91 + Math.random() * 3).toFixed(0) + "°C";
+                        document.getElementById("elec-val").innerText = (13.8 + Math.random() * 0.4).toFixed(1) + "V";
+                    }
+                }, 1200);
+            }
+
+
+            // --- 8. MECÁNICA DEL SLIDER INTERACTIVO ANTES Y DESPUÉS ---
+            const slider = document.getElementById("before-after-slider");
+            const beforeWrap = document.getElementById("before-image-wrap");
+            const handle = document.getElementById("slider-handle");
+            const rawImg = document.getElementById("before-img-raw");
+
+            if (slider && beforeWrap && handle && rawImg) {
+                // Sincronizar ancho absoluto de la imagen oculta
+                const adjustImageSize = () => {
+                    rawImg.style.width = `${slider.offsetWidth}px`;
+                    rawImg.style.height = `${slider.offsetHeight}px`;
+                };
+                adjustImageSize();
+                window.addEventListener("resize", adjustImageSize);
+
+                const updateSlider = (clientX) => {
+                    const rect = slider.getBoundingClientRect();
+                    let x = clientX - rect.left;
+                    if (x < 0) x = 0;
+                    if (x > rect.width) x = rect.width;
+                    
+                    let percent = (x / rect.width) * 100;
+                    beforeWrap.style.width = `${percent}%`;
+                    handle.style.left = `${percent}%`;
+                };
+
+                // Eventos de arrastre ratón y táctil
+                let isDragging = false;
+                slider.addEventListener("mousedown", (e) => { isDragging = true; updateSlider(e.clientX); });
+                window.addEventListener("mouseup", () => isDragging = false);
+                window.addEventListener("mousemove", (e) => { if (isDragging) updateSlider(e.clientX); });
+
+                slider.addEventListener("touchstart", (e) => { isDragging = true; updateSlider(e.touches[0].clientX); });
+                window.addEventListener("touchend", () => isDragging = false);
+                window.addEventListener("touchmove", (e) => { if (isDragging) updateSlider(e.touches[0].clientX); });
+            }
+
+
+            // --- SECCIÓN INTERACTIVA MOTOR EXPLOTADO ---
+            const nodes = document.querySelectorAll(".engine-node");
+            const infoContent = document.getElementById("engine-info-content");
+
+            const componentData = {
+                "info-frenos": {
+                    title: "// COMPUESTOS CERÁMICOS & ABS BREMBO",
+                    desc: "Análisis térmico óptimo. Nivel de desgaste estructural de balatas al 12%. Presión hidrodinámica calibrada en bus estable a 120 BAR."
+                },
+                "info-suspension": {
+                    title: "// GEOMETRÍA DE EJE PILOTADO ACTIVO",
+                    desc: "Calibración cinemática realizada por láser. Amortiguación adaptativa estable con un 98.4% de coeficiente de absorción."
+                },
+                "info-ecu": {
+                    title: "// UNIDAD DE CONTROL DE INYECCIÓN (ECU)",
+                    desc: "Interrogación limpia de registros de fallas. Cero códigos intermitentes en memoria activa. Curva de combustible optimizada."
+                }
+            };
+
+            nodes.forEach(node => {
+                node.addEventListener("click", function() {
+                    nodes.forEach(n => n.classList.remove("engine-node-active"));
+                    this.classList.add("engine-node-active");
+
+                    const datasetKey = this.getAttribute("data-info");
+                    const nodeRecord = componentData[datasetKey];
+
+                    if (nodeRecord) {
+                        gsap.timeline()
+                            .to(infoContent, { opacity: 0, duration: 0.15 })
+                            .call(() => {
+                                infoContent.innerHTML = `
+                                    <h4 class="font-orbitron text-base text-autoRed font-bold uppercase tracking-wider">${nodeRecord.title}</h4>
+                                    <p class="text-gray-200 text-xs font-inter leading-relaxed mt-1">${nodeRecord.desc}</p>
+                                `;
+                            })
+                            .to(infoContent, { opacity: 1, duration: 0.25 });
+                    }
+                });
+            });
+
+
+            // --- 9. MONTAJE DE LA GALERÍA LIGHTBOX CINEMATOGRÁFICA ---
+            const lightbox = document.getElementById("lightbox-modal");
+            const lightboxImg = document.getElementById("lightbox-img");
+            const lightboxCaption = document.getElementById("lightbox-caption");
+            const closeBtn = document.getElementById("lightbox-close");
+
+            document.querySelectorAll(".gallery-trigger").forEach(trigger => {
+                trigger.addEventListener("click", function() {
+                    const targetImageSrc = this.getAttribute("data-img");
+                    const targetCaptionText = this.getAttribute("data-title");
+                    
+                    lightboxImg.src = targetImageSrc;
+                    lightboxCaption.innerText = targetCaptionText;
+                    
+                    lightbox.classList.remove("hidden");
+                    gsap.to(lightbox, { opacity: 1, duration: 0.3, onComplete: () => {
+                        lightboxImg.classList.remove("scale-95");
+                    }});
+                });
+            });
+
+            const hideLightbox = () => {
+                lightboxImg.classList.add("scale-95");
+                gsap.to(lightbox, { opacity: 0, duration: 0.2, onComplete: () => {
+                    lightbox.classList.add("hidden");
+                }});
+            };
+            if(closeBtn) closeBtn.addEventListener("click", hideLightbox);
+            if(lightbox) lightbox.addEventListener("click", (e) => { if (e.target === lightbox) hideLightbox(); });
+
+
+            // --- 15. INTERFACES CINEMATOGRÁFICAS DE ENTRADA SCROLLTRIGGER ---
+            if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+                gsap.registerPlugin(ScrollTrigger);
+
+                // Despliegue secuencial escalonado de pasos de proceso
+                gsap.from(".process-step", {
+                    scrollTrigger: {
+                        trigger: "#proceso",
+                        start: "top 75%",
+                    },
+                    opacity: 0,
+                    y: 50,
+                    stagger: 0.12,
+                    duration: 0.8,
+                    ease: "power3.out"
+                });
+
+                // Escalonamiento tridimensional de las tarjetas de servicios
+                gsap.from(".service-card", {
+                    scrollTrigger: {
+                        trigger: "#servicios",
+                        start: "top 70%",
+                    },
+                    opacity: 0,
+                    y: 30,
+                    stagger: 0.08,
+                    duration: 0.6,
+                    ease: "power2.out"
+                });
+
+                // 10. Contadores Mecánicos Autoincrementales
+                document.querySelectorAll(".count-up").forEach(counter => {
+                    const maxValue = parseInt(counter.getAttribute("data-val"));
+                    let wrapper = { value: 0 };
+                    gsap.to(wrapper, {
+                        scrollTrigger: {
+                            trigger: counter,
+                            start: "top 90%",
+                        },
+                        value: maxValue,
+                        duration: 2.0,
+                        ease: "power3.out",
+                        onUpdate: () => {
+                            counter.innerText = Math.floor(wrapper.value);
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
